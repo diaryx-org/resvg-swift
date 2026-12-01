@@ -32,7 +32,7 @@ echo "▸ Generating UniFFI Swift binding + C module…"
 mkdir -p "$STAGE/out/Sources/ResvgFFI" "$STAGE/out/headers"
 # --no-format: the committed output must not depend on whether this machine
 # happens to have swiftformat on PATH — CI's runner never does.
-cargo run -q --manifest-path "$ROOT/Cargo.toml" -p resvg-uniffi --bin uniffi-bindgen -- \
+cargo run -q --manifest-path "$ROOT/Cargo.toml" -p resvg-uniffi --features bindgen --bin uniffi-bindgen -- \
   generate "$LIB" --language swift --no-format --out-dir "$STAGE/gen"
 mv "$STAGE/gen/resvg_uniffi.swift" "$STAGE/out/Sources/ResvgFFI/resvg_uniffi.swift"
 cp "$STAGE/gen/resvg_uniffiFFI.h" "$STAGE/out/headers/"

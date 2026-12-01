@@ -2,7 +2,7 @@
 //! runtime this crate links. Invoked by `scripts/gen-bindings.sh`:
 //!
 //! ```sh
-//! cargo run -p resvg-uniffi --bin uniffi-bindgen -- \
+//! cargo run -p resvg-uniffi --features bindgen --bin uniffi-bindgen -- \
 //!   generate <libresvg_uniffi.dylib> --language swift --out-dir <dir>
 //! ```
 fn main() {
